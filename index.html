@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Perfume Paradise</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    html, body {
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    body {
+      background-color: #1a1a1a;
+      color: white;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .navbar {
+      background-color: #111;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      border-bottom: 3px solid #e63946;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #e63946;
+    }
+
+    .nav-right a {
+      color: white;
+      margin-left: 25px;
+      font-size: 17px;
+      transition: 0.3s;
+    }
+
+    .nav-right a:hover {
+      color: #e92210;
+    }
+
+    main {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero {
+      height: 100%;
+      background: linear-gradient(to right, #111111, #e63946);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 40px;
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 72px); 
+      margin-bottom: 25px;
+      font-weight: bold;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .hero p {
+      font-size: clamp(24px, 4vw, 32px);
+      margin: 20px 0;
+      font-weight: 500;
+    }
+
+    .shop-btn {
+      padding: 20px 40px;
+      background-color: black;
+      color: #e63946;
+      border: 3px solid #e63946;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 20px; 
+      transition: 0.3s;
+    }
+
+    .shop-btn:hover {
+      background-color: #e63946;
+      color: white;
+    }
+
+    section {
+      padding: 30px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      justify-content: flex-start;
+    }
+
+    .hide {
+      display: none;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .product-card {
+      background-color: #222;
+      padding: 20px;
+      border-radius: 12px;
+      transition: 0.3s;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .product-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 15px 30px #e63946;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 380px; 
+      object-fit: cover;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      flex-grow: 1;
+    }
+
+    .product-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #e63946;
+    }
+
+    .product-card p {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: white;
+    }
+
+    .product-card button {
+      background-color: #e63946;
+      border: none;
+      padding: 15px;
+      color: white;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      transition: 0.3s;
+      flex-shrink: 0;
+    }
+
+    .product-card button:hover {
+      background-color: black;
+      border: 2px solid #e63946;
+    }
+
+    .cart-card {
+      background-color: #ede4e4;
+      padding: 30px;
+      border-radius: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 0;
+      border-bottom: 1px solid #444;
+      font-size: 16px;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-actions {
+  margin-top: 25px;
+  display: flex;
+  gap: 15px;
+}
+
+.cart-actions .clear-cart-btn {
+  flex: 1;
+}
+
+    .clear-cart-btn {
+  background-color: #e92210;
+  border: none;
+  padding: 15px 25px;
+  color: white;
+  cursor: pointer;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+    .clear-cart-btn:hover {
+      background-color: #ff4444;
+    }
+
+    .cart-total {
+      margin-top: 25px;
+      text-align: right;
+      font-size: 28px;
+      color: #e63946;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    footer {
+      background-color: #111;
+      text-align: center;
+      padding: 20px;
+      border-top: 3px solid #e63946;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0 20px;
+      }
+      .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 20px;
+      }
+      .product-card img {
+        height: 280px;
+      }
+      .hero {
+        padding: 40px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="logo">PERFUME PARADISE</div>
+    <div class="nav-right">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('products')">Products</a>
+      <a href="#" onclick="showPage('cart')">Cart</a>
+      <a href="#" onclick="showPage('about')">About</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="home">
+      <div class="hero">
+        <h1>Welcome to Perfume Paradise </h1>
+        <h1>Big Sale is Live🔥</h1>
+        <p>Up to 50% off on all products</p><br>
+        <button class="shop-btn" onclick="showPage('products')">
+          Explore Now
+        </button>
+      </div>
+    </section>
+
+    <section id="products" class="hide">
+      <h2 style="color:#e63946; text-align:center; margin-bottom: 30px; font-size: 32px;">Our Perfume Collection</h2>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section id="cart" class="hide">
+      <h2 style="color:#e63946; text-align:center; margin-bottom: 30px; font-size: 32px;">Your Cart</h2>
+     
+        <div id="cartItems"></div>
+        <div class="cart-total" id="cartTotal"></div>
+
+        <div class="cart-actions">
+          <button class="clear-cart-btn" onclick="clearCart()">Clear Cart</button>
+        </div>
+
+      
+        <button class="clear-cart-btn" onclick="showBuySection()" style="background:#111; border:2px solid #e63946; margin: top 15px;">
+          Buy Now
+        </button>
+
+      
+<div id="buySection" class="hide" 
+     style="margin-top:100px; max-width:450px; align-self:center;">
+
+  <input type="text" id="customerName" placeholder="Full Name" 
+    style="width:100%; padding:18px; margin-bottom:8px; border-radius:6px; border:1px solid #444; background:#222; color:white; font-size:13px;">
+
+  <input type="text" id="customerAddress" placeholder="Address" 
+    style="width:100%; padding:18px; margin-bottom:8px; border-radius:6px; border:1px solid #444; background:#222; color:white; font-size:13px;">
+
+  <input type="text" id="customerPhone" placeholder="Phone Number" 
+    style="width:100%; padding: 18px; margin-bottom:10px; border-radius:6px; border:1px solid #444; background:#222; color:white; font-size:13px;">
+
+  <button onclick="placeOrder()" 
+    style="width:100%; padding: 18px; background:#e63946; border:none; border-radius:6px; font-weight:bold; color:white; font-size:15px;">
+    Confirm Order
+  </button>
+</div>
+
+      </div>
+    </section>
+
+    <section id="about" class="hide">
+      <h2 style="color:#e63946; text-align:center; margin-bottom: 30px; font-size: 32px;">About Perfume Paradise</h2>
+      <p style="text-align:center; font-size: 22px; line-height: 1.6;">
+        <b>Power. Presence. Paradise. <br></b>
+        Paradise is not just perfume brand- it is an Legacy
+        We offer premium perfumes for men and women at the best prices.<br>
+        We create bold, longlasting fragrances designed for individuals who command attention without saying word.<br>
+        Every Scent in our Collection is crafted to reflect confidence, intensity, & timeless Luxary
+        <br><br><br>
+        <b>OUR VISION</b><BR> 
+         Luxary is not about Price-It is about Presence.<br>
+          To become symbol of modern luxary- where fragrance is not just worn, but remembered.<br>
+       <br><br>
+        <B>OUR MISSION</B><br>
+        To redefine modern luxary through unforgettable scent- creating presence before you even speak<br>
+        Our mission is to deliver luxary fragrance with elegance & affordability.
+        <br><br><br>
+        <b>OUR CRAFT</b><BR>
+          At Paradise, every fragrance is carefully curated for depth, longevity, and projection.<br> 
+         We focus on quality ingredients, refined blends, and lasting performance — ensuring every spray leaves a powerful impression
+         <br><br><br>
+         True luxury is not seen.<br>
+         It is felt.<br><br>
+              <u><b>This is Paradise.</u></b>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Perfume Paradise | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    const products = [
+      { name: "Ustraa Cologne", price:650, img: "https://images.unsplash.com/photo-1758871993077-e084cc7eca86?w=500&auto=format&fit=crop&q=60" },
+      { name: "Creed Aventue", price: 890, img: "https://images.unsplash.com/photo-1624824022425-c40966b056da?w=500&auto=format&fit=crop&q=60" },
+      { name: "Hugo Boss", price: 700, img: "https://images.unsplash.com/photo-1700524033466-9fecd40087ce?w=500&auto=format&fit=crop&q=60" },
+      { name: "Fierce Branded", price: 690, img: "https://images.unsplash.com/photo-1748480852876-47b508a0902d?w=500&auto=format&fit=crop&q=60" },
+      { name: "Gucci", price: 888, img: "https://images.unsplash.com/photo-1680503504076-e5c61901c36d?w=500&auto=format&fit=crop&q=60" },
+      { name: "Estee Lauder", price: 780, img: "https://plus.unsplash.com/premium_photo-1679448060014-792cc98adc46?w=500&auto=format&fit=crop&q=60" },
+      { name: "Channel", price: 549, img: "https://images.unsplash.com/photo-1646032048835-b2a40ee0bede?w=500&auto=format&fit=crop&q=60" },
+      { name: "Park Avenue", price: 999, img: "https://images.unsplash.com/photo-1618478441890-8d4e722fe882?w=500&auto=format&fit=crop&q=60" },
+      { name: "Bella-Vita", price: 500, img: "https://images.unsplash.com/photo-1613521140785-e85e427f8002?w=500&auto=format&fit=crop&q=60" },
+      { name: "Eau de Toilette", price: 1800, img: "https://images.unsplash.com/photo-1632928145408-ef47a7672964?w=500&auto=format&fit=crop&q=60"},
+      { name: "Evidence-Rocher", price: 1796, img: "https://images.unsplash.com/photo-1620059310606-e829e7fb1b0b?w=500&auto=format&fit=crop&q=60"},
+      { name: "Miss Dior", price: 1000, img:"https://images.unsplash.com/photo-1761937841527-fac9281e53fa?w=500&auto=format&fit=crop&q=60"},
+      { name: "Love More- cherryliscious", price: 1000,img:"https://images.unsplash.com/photo-1651737231959-d4c6502ee83e?w=500&auto=format&fit=crop&q=60"},
+      { name: "Mandarina Duck", price:1500, img: "https://images.unsplash.com/photo-1709551264890-9a1453f19a1c?w=500&auto=format&fit=crop&q=60"},
+      { name: "Envy-coal", price: 1800, img: "https://images.unsplash.com/photo-1752432133289-1c0f375819b2?w=500&auto=format&fit=crop&q=60"},
+      { name: "Dolce & Gabbana", price:1990, img: "https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?w=500&auto=format&fit=crop&q=60"},
+    ];
+
+    const productGrid = document.getElementById("productGrid");
+    products.forEach(product => {
+      productGrid.innerHTML += `
+        <div class="product-card">
+          <img src="${product.img}" alt="${product.name}" loading="lazy">
+          <h3>${product.name}</h3>
+          <p>₹${product.price}</p>
+          <button onclick="addToCart('${product.name}', ${product.price})">Add to Cart</button>
+        </div>
+      `;
+    });
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("Product added to cart!");
+    }
+
+    function clearCart() {
+      cart = [];
+      localStorage.setItem("cart", JSON.stringify(cart));
+      displayCart();
+      alert("Cart cleared!");
+    }
+
+    function showPage(pageId) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.add("hide"));
+      document.getElementById(pageId).classList.remove("hide");
+      if (pageId === "cart") displayCart();
+    }
+
+    function displayCart() {
+      const cartItems = document.getElementById("cartItems");
+      const cartTotal = document.getElementById("cartTotal");
+      cartItems.innerHTML = "";
+      let total = 0;
+      cart.forEach(item => {
+        cartItems.innerHTML += `
+          <div class="cart-item">
+            <span>${item.name}</span>
+            <span>₹${item.price}</span>
+          </div>
+        `;
+        total += item.price;
+      });
+      cartTotal.innerText = "Total: ₹" + total;
+    }
+
+    function showBuySection() {
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+      document.getElementById("buySection").classList.remove("hide");
+    }
+
+    function placeOrder() {
+      const name = document.getElementById("customerName").value;
+      const address = document.getElementById("customerAddress").value;
+      const phone = document.getElementById("customerPhone").value;
+
+      if (!name || !address || !phone) {
+        alert("Please fill all details!");
+        return;
+      }
+
+      alert("Order placed successfully! Thank you for shopping with Perfume Paradise ❤️");
+
+      cart = [];
+      localStorage.setItem("cart", JSON.stringify(cart));
+      displayCart();
+      document.getElementById("buySection").classList.add("hide");
+    }
+  </script>
+</body>
+</html>
